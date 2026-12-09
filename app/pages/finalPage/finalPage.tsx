@@ -1,58 +1,20 @@
 "use client";
-import Image from "next/image";
 import * as S from "./finalPageStyled";
 import { useInView } from "motion/react";
 import { useRef } from "react";
-
-import finalPage from "../../../public/images/finalPage.png";
-import finalPage2 from "../../../public/images/finalPage2.png";
 
 export default function FinalPage() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <S.MainContainer>
+    <S.MainContainer ref={ref}>
       <S.ContentContainer
-        ref={ref}
         id="contato"
         initial={{ opacity: 0, y: 40 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.8, ease: "easeOut" }}
       >
-        <S.LeftPanel>
-          <S.BackgroundImageWrapper>
-            <Image src={finalPage2} alt="Background" fill />
-          </S.BackgroundImageWrapper>
-
-          <S.Title>
-            DESCUBRA NOVOS
-            <br />
-            SABORES
-          </S.Title>
-
-          <S.Description>
-            Uma imersão completa na cultura oriental através de insumos sazonais
-            e técnicas milenares.
-            <br />
-            Escolha sua modalidade favorita e visite nosso espaço.
-          </S.Description>
-
-          <S.ButtonGroup>
-            <S.ButtonContent>Acessar Cardápio</S.ButtonContent>
-            <S.ButtonContent
-              href='https://wa.me/5541996262562?text=Olá!%20Gostaria%20de%20mais%20informações.'
-              target="_blank"
-              rel="noopener noreferrer"
-            >Fazer reserva</S.ButtonContent>
-
-          </S.ButtonGroup>
-
-          <S.AddressInfo>
-            ENDEREÇO: RUA DAS PALMEIRAS, 112 • BATEL • CURITIBA - PR
-          </S.AddressInfo>
-        </S.LeftPanel>
-
         <S.MobileVideoSection>
           <S.VideoBackground autoPlay muted loop playsInline>
             <source src="https://n8mld2313ljofqtt.public.blob.vercel-storage.com/telaInicial.mp4" type="video/mp4" />
@@ -62,15 +24,6 @@ export default function FinalPage() {
             ENDEREÇO: RUA DAS PALMEIRAS, 112 • BATEL • CURITIBA - PR
           </S.AddressOverlay>
         </S.MobileVideoSection>
-
-        <S.RightPanel>
-          <Image
-            src={finalPage}
-            alt="Sushi"
-            fill
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
-        </S.RightPanel>
       </S.ContentContainer>
     </S.MainContainer>
   );

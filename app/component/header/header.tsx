@@ -12,7 +12,6 @@ const NAV: NavItem[] = [
   { id: "coquetelaria", label: "COQUETELARIA" },
   { id: "sobre", label: "SOBRE NÓS" },
   { id: "servicos", label: "SERVIÇOS" },
-  { id: "contato", label: "CONTATO" },
 ];
 
 const MOBILE_HEADER_H = 56;

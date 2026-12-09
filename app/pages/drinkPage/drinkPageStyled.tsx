@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import styled from "styled-components";
 import Image from "next/image";
+import { redCircle } from "@/app/component/redCircle/redCircle";
 
 export const MainContainer = styled.div`
   position: relative;
@@ -17,7 +18,7 @@ export const MainContainer = styled.div`
 `;
 
 export const Logo = styled(Image)`
-  height: 7rem; 
+  height: 7rem;
   width: auto;
   object-fit: contain;
 
@@ -36,6 +37,8 @@ export const Img2 = styled(Image)`
 `;
 
 export const Title = styled(motion.h1)`
+  ${redCircle(-0.36, -0.43)}
+
   padding-bottom: 2rem;
   @media (max-width: 768px) {
     padding-left: 2rem;

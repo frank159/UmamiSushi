@@ -75,24 +75,24 @@ export const Content = styled.div`
   color: white;
   text-align: start;
 
-  margin-top: 14vh;
+  margin-top: 27vh;
   margin-left: 5vw;
 
   @media (max-width: 768px) {
     box-sizing: border-box;
     height: 100svh;
-    margin-top: 7rem;
+    margin-top: 4rem;
     padding-top: calc(${MOBILE_HEADER_H} + 2rem);
     padding-right: 10%;
   }
 `;
 
 export const ButtonContentDiv = styled(motion.div)`
-  margin-top: 3rem;
+  margin-top: 1rem;
   margin-bottom: 1rem;
   flex-direction: row;
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
 
   @media (max-width: 768px) {
     margin-top: 1rem;

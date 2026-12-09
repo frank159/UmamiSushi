@@ -1,39 +1,6 @@
 import { motion } from "motion/react";
 import styled from "styled-components";
 
-export const MainContainer = styled.section`
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 0 6rem;
-  @media (max-width: 768px) {
-    padding: 0;
-    height: auto;
-  }
-`;
-
-export const ContentContainer = styled(motion.div)`
-  width: 80%;
-  display: grid;
-  grid-template-columns: 2.5fr 1fr;
-  min-height: 80%;
-  background-color: #000;
-
-  @media (max-width: 1240px) {
-    grid-template-columns: 1fr;
-    width: 95%;
-  }
-
-  @media (max-width: 768px) {
-    width: 100%;
-    min-height: auto;
-  }
-`;
-
 export const LeftPanel = styled.div`
   position: relative;
   display: flex;
@@ -178,6 +145,35 @@ export const AddressInfo = styled.p`
   }
 `;
 
+
+
+export const AddressOverlay = styled.div`
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 0.7rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 1rem;
+  width: 100%;
+`;
+
+
+export const MainContainer = styled.section`
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const ContentContainer = styled(motion.div)`
+  width: 100%;
+  background-color: #000;
+`;
+
 export const MobileVideoSection = styled.div`
   display: none;
 
@@ -192,26 +188,19 @@ export const MobileVideoSection = styled.div`
   }
 `;
 
+
+
 export const VideoBackground = styled.video`
+  display: none; /* sem vídeo no desktop */
   position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0.5;
   z-index: 0;
-  filter: brightness(
-    0.6
-  );
-`;
+  filter: brightness(0.6);
 
-export const AddressOverlay = styled.div`
-  position: relative;
-  z-index: 1;
-  color: #fff;
-  font-size: 0.7rem;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 0 1rem;
-  width: 100%;
+  @media (max-width: 768px) {
+    display: block;
+  }
 `;

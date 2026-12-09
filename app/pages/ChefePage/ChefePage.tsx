@@ -4,8 +4,11 @@ import * as S from "./ChefePageStyled";
 import { useInView } from "motion/react";
 import { useRef } from "react";
 import { motion } from "motion/react";
+import { useReservation } from "@/app/component/reservation/ReservationProvider";
 
 export default function ChefePage() {
+  const { openReservation } = useReservation();
+
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
@@ -23,14 +26,13 @@ export default function ChefePage() {
             transition={{ duration: 1, delay: 0.8 }}
           >
             <S.Title>ESPECIALISTA EM TÉCNICAS MILENARES</S.Title>
-            <S.Text style={{ width: "65%" }}>
+            <S.Text>
               Liderado pelo Itamae, com passagem por casas estreladas, nosso balcão resgata a essência do estilo Edomae. Essa técnica centenária exige domínio absoluto sobre o tempo, a salga e a cura dos peixes para extrair o máximo de umami de cada ingrediente. Do contato direto com pescadores artesanais à criação de receitas autorais, cada etapa reflete rigor técnico e respeito à sazonalidade.
             </S.Text>
 
             <S.ButtonGroup>
-              <S.ButtonContent>Acessar Cardápio</S.ButtonContent>
               <S.ButtonContent
-                href='https://wa.me/5541996262562?text=Olá!%20Gostaria%20de%20mais%20informações.'
+                onClick={() => openReservation()}
                 target="_blank"
                 rel="noopener noreferrer"
               >Fazer reserva</S.ButtonContent>

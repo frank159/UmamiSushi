@@ -82,6 +82,14 @@ export const TextContent = styled(motion.div)`
 
 export const Title = styled.h1`
   width: 70%;
+
+  @media (max-width: 1240px) {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
 `;
 export const Text = styled.p`
   width: 80%;

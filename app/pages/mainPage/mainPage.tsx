@@ -1,11 +1,14 @@
 "use client";
 
+import { useReservation } from "@/app/component/reservation/ReservationProvider";
 import fallbackImage from "../../../public/images/fallback-image.png";
 import * as S from "./mainPageStyled";
 import { useInView } from "motion/react";
 import { useRef, useState, useEffect } from "react";
 
 export default function MainPage() {
+  const { openReservation } = useReservation();
+
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
@@ -66,17 +69,28 @@ export default function MainPage() {
           Pratos assinados por nossos Itamaes e preparados sob medida para o seu
           paladar. Frescor absoluto em cada peça.
         </S.TextContent>
+        <S.TextContent
+          initial={{ opacity: 0, x: motionX }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        >
+          ENDEREÇO: RUA RITA LEE, 430 • BATEL • CURITIBA - PR
+        </S.TextContent>
 
         <S.ButtonContentDiv
           initial={{ opacity: 0, x: motionX }}
           animate={isInView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
         >
-          <S.ButtonContent style={{ marginRight: "2rem" }}>
-            Acessar Cardápio
+          <S.ButtonContent
+            href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Rita%20Lee%2C%20430%2C%20Batel%2C%20Curitiba%20-%20PR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Como chegar
           </S.ButtonContent>
           <S.ButtonContent
-            href='https://wa.me/5541996262562?text=Olá!%20Gostaria%20de%20mais%20informações.'
+            onClick={() => openReservation()}
             target="_blank"
             rel="noopener noreferrer"
           >Fazer reserva</S.ButtonContent>

@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import styled from "styled-components";
 import Image from "next/image";
+import { redCircle } from "@/app/component/redCircle/redCircle";
 
 export const MainContainer = styled.div`
   position: relative;
@@ -107,6 +108,8 @@ export const TextContainer = styled(motion.div)`
 `;
 
 export const Title = styled.h1`
+  ${redCircle(-0.5, -0.2)}
+
   @media (max-width: 768px) {
     font-size: 1.8rem;
     margin-bottom: 1rem;
