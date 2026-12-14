@@ -21,9 +21,7 @@ export default function DrinkPage() {
           >
             COQUETELARIA AUTORAL:
             <br />
-            EQUILÍBRIO DOS
-            <S.DescktopBr />
-             SENTIDOS
+            EQUILÍBRIO DOS SENTIDOS
           </S.Title>
           <S.LogoContainer
             initial={{ opacity: 0, y: 50 }}

@@ -48,11 +48,8 @@ export const Title = styled(motion.h1)`
 `;
 
 export const DescktopBr = styled.br`
-  display: none;
-
-  @media (min-width: 769px) {
     display: block;
-  }
+
 `;
 
 export const ContentContainer = styled.div`
